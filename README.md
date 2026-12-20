@@ -61,7 +61,7 @@ releases and offers the matching build for your variant.
 
 ## Build from source
 
-You need JDK 17 and the Android SDK (or Android Studio).
+You need JDK 17 and the Android SDK (platform 37) or Android Studio.
 
 Binary assets (fonts, launcher icons, on-device models, native
 libraries, the Gradle wrapper jar) are published as
@@ -70,9 +70,12 @@ libraries, the Gradle wrapper jar) are published as
 Fetch and unpack them first, then build:
 
 ```sh
-./tools/fetch-assets.sh
-./gradlew :app:assembleProdOptimized
+sh tools/fetch-assets.sh
+sh gradlew :app:assembleProdOptimized
 ```
+
+(`sh` is used because the scripts may not keep their executable bit
+in every clone; `chmod +x gradlew tools/fetch-assets.sh` also works.)
 
 For a signed release build, copy `keystore.properties.example` to
 `keystore.properties` and fill in your own key. That file is gitignored.
@@ -81,7 +84,7 @@ or the environment. The update checker reads its repository from
 `UPDATE_REPO` in `local.properties` or the environment and defaults to
 `devcode430/AUVEL`.
 
-The HyperOS variant builds with `./gradlew :app:assembleHyperosOptimized`.
+The HyperOS variant builds with `sh gradlew :app:assembleHyperosOptimized`.
 
 ## Funds
 

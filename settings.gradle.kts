@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BitChord"
+rootProject.name = "AUVEL"
 include(":shared")
 include(":sharedUi")
 
