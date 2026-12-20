@@ -7,7 +7,7 @@ Beyond the Sound.
 - **`AUVEL.apk`** — for all Android phones.
 - **`AUVEL-HyperOS.apk`** — only for Xiaomi / POCO / Redmi phones
   running HyperOS. Completely tuned for HyperOS; on other phones it
-  shows an incompatible-device screen.
+  will not work properly.
 
 ## Install
 

@@ -10,9 +10,8 @@ box.
 - **AUVÉL for HyperOS** (`AUVEL-HyperOS.apk`) — only for Xiaomi / POCO /
   Redmi phones running HyperOS. Completely tuned for HyperOS:
   background playback survival, Hyper Island badge, maximum refresh
-  rate, and scrolling behaviour. On a non-HyperOS phone it shows an
-  "incompatible device" screen instead of running, so the tuned build
-  is never used where it does not belong.
+  rate, and scrolling behaviour. On a non-HyperOS phone it will not
+  work properly, so use the normal build there instead.
 
 Features and menus are the same in both builds; only the tuning differs.
 The builds use different package names, so they install side by side.

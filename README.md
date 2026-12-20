@@ -19,7 +19,7 @@ Two builds are published with every release:
 
 The HyperOS build is tuned end to end for HyperOS — background playback
 survival, Hyper Island, refresh-rate and scrolling behaviour — and it
-refuses to run on other phones, so pick the normal build if you are not
+will not work properly on other phones, so pick the normal build if you are not
 on HyperOS. The two builds use different package names
 (`com.auvel.music` and `com.auvel.hyperos`), so they can be installed
 side by side.
