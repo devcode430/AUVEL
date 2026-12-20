@@ -1,0 +1,22 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp"
+    android:height="18dp"
+    android:viewportWidth="730"
+    android:viewportHeight="484">
+  
+  <path
+      android:strokeColor="#7C3AED"
+      android:strokeWidth="52"
+      android:strokeLineCap="round"
+      android:pathData="M44,338 C174,158 264,468 394,288 C484,163 584,208 686,148"/>
+  <path
+      android:strokeColor="#E8EAF2"
+      android:strokeWidth="44"
+      android:strokeLineCap="round"
+      android:pathData="M44,300 C174,120 264,430 394,250 C484,125 584,170 686,110"/>
+  <path
+      android:strokeColor="#FFFFFF"
+      android:strokeWidth="14"
+      android:strokeLineCap="round"
+      android:pathData="M60,278 C180,112 262,398 390,228 C478,110 576,148 670,94"/>
+</vector>
