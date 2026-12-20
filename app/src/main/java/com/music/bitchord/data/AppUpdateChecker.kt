@@ -18,7 +18,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
@@ -63,8 +62,6 @@ object AppUpdateChecker {
     private val releasesUrl
         get() = "https://api.github.com/repos/${BuildConfig.UPDATE_REPO}/releases"
     private val latestReleaseUrl get() = "$releasesUrl/latest"
-    private val recentReleasesUrl get() = "$releasesUrl?per_page=30"
-    private const val TV_APK_PREFIX = "AUVELTV-"
 
     private val json = Json { ignoreUnknownKeys = true }
 
@@ -84,39 +81,26 @@ object AppUpdateChecker {
     @Volatile
     private var downloadCancelled = false
 
-    internal data class Candidate(
-        val release: JsonObject,
-        val version: String,
-        val asset: UpdateAsset?,
-    )
-
     suspend fun check() = checkUpstream()
 
     private suspend fun checkUpstream() = withContext(Dispatchers.IO) {
         runCatching {
             val prefix = BuildConfig.UPDATE_APK_PREFIX
             val abis = Build.SUPPORTED_ABIS.toList()
-            val isTv = prefix == TV_APK_PREFIX
             val request = Request.Builder()
-                .url(if (isTv) recentReleasesUrl else latestReleaseUrl)
+                .url(latestReleaseUrl)
                 .build()
             val body = Http.client.newCall(request).execute().use { response ->
                 if (!response.isSuccessful) null else response.body?.string()
             } ?: return@runCatching
-            val parsed = json.parseToJsonElement(body)
-            val candidate = if (isTv) {
-                findTvUpdate(parsed as? JsonArray ?: return@runCatching, abis, prefix)
-            } else {
-                val release = parsed as? JsonObject ?: return@runCatching
-                val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
-                Candidate(release, tag.removePrefix("v"), selectUpdateApk(release, abis, prefix))
-            } ?: return@runCatching
-            val release = candidate.release
+            val release = json.parseToJsonElement(body) as? JsonObject ?: return@runCatching
+            val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
+            val version = tag.removePrefix("v")
             val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
-            val asset = candidate.asset
-            if (isNewer(candidate.version, BuildConfig.VERSION_NAME)) {
+            val asset = selectUpdateApk(release, abis, prefix)
+            if (isNewer(version, BuildConfig.VERSION_NAME)) {
                 _available.value = UpdateInfo(
-                    version = candidate.version,
+                    version = version,
                     releaseUrl = url,
                     apkUrl = asset?.url,
                     apkSha256 = asset?.sha256,
@@ -125,29 +109,6 @@ object AppUpdateChecker {
                 )
             }
         }
-    }
-
-    internal fun findTvUpdate(
-        releases: JsonArray,
-        supportedAbis: List<String>,
-        prefix: String,
-    ): Candidate? {
-        var best: Candidate? = null
-        for (release in releases.filterIsInstance<JsonObject>()) {
-
-            if (release["draft"]?.jsonPrimitive?.contentOrNull == "true") continue
-            if (release["prerelease"]?.jsonPrimitive?.contentOrNull == "true") continue
-            val asset = selectUpdateApk(release, supportedAbis, prefix) ?: continue
-            val version = asset.name.substring(prefix.length)
-                .dropLast(".apk".length)
-                .substringBefore('_')
-                .removePrefix("v")
-            if (version.firstOrNull()?.isDigit() != true) continue
-            if (best == null || isNewer(version, best.version)) {
-                best = Candidate(release, version, asset)
-            }
-        }
-        return best
     }
 
     suspend fun clearCache(context: Context) = withContext(Dispatchers.IO) {

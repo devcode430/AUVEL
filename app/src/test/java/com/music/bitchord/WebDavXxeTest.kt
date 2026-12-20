@@ -26,7 +26,7 @@ class WebDavXxeTest {
 
         val xml = """
             <?xml version="1.0" encoding="utf-8"?>
-            <!DOCTYPE multistatus [ <!ENTITY xxe SYSTEM "${hidden.toURI()}"> ]>
+            <!DOCTYPE multistatus [ <!ENTITY xxe SYSTEM "${secret.toURI()}"> ]>
             <d:multistatus xmlns:d="DAV:">
               <d:response>
                 <d:href>/music/song.mp3</d:href>
