@@ -63,7 +63,14 @@ releases and offers the matching build for your variant.
 
 You need JDK 17 and the Android SDK (or Android Studio).
 
+Binary assets (fonts, launcher icons, on-device models, native
+libraries, the Gradle wrapper jar) are published as
+`auvel-source-assets.zip` on the
+[v1.11.9 release](https://github.com/devcode430/AUVEL/releases/tag/v1.11.9).
+Fetch and unpack them first, then build:
+
 ```sh
+./tools/fetch-assets.sh
 ./gradlew :app:assembleProdOptimized
 ```
 
@@ -74,9 +81,7 @@ or the environment. The update checker reads its repository from
 `UPDATE_REPO` in `local.properties` or the environment and defaults to
 `devcode430/AUVEL`.
 
-Note: a few large binary assets (fonts, launcher icons, on-device
-models, native libraries) are not part of this source snapshot; the
-release APKs are the supported way to run AUVÉL.
+The HyperOS variant builds with `./gradlew :app:assembleHyperosOptimized`.
 
 ## Funds
 
